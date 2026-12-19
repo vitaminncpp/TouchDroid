@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 148" fill="none">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      .signal { stroke: #81dab9 }
+    }
+  </style>
+  <defs>
+    <clipPath id="screen"><rect x="69" y="26" width="142" height="82" rx="6"/></clipPath>
+  </defs>
+  <path fill="#98e5c3" d="M26 132C2 92 38 45 84 54 124 62 125 1 170 6c43 5 33 51 75 50 41-1 55 46 28 76Z"/>
+  <!-- Monitor and stand -->
+  <path d="M128 103h24l4 27h-32z" fill="#3b7265"/>
+  <rect x="105" y="127" width="70" height="6" rx="3" fill="#103d35"/>
+  <rect x="63" y="20" width="154" height="94" rx="11" fill="#103d35"/>
+  <g clip-path="url(#screen)">
+    <path fill="#dffff0" d="M69 26h142v82H69z"/>
+    <circle cx="169" cy="52" r="16" fill="#ffda68"/>
+    <path d="M65 84q21-39 56-22t54 0 42 5v51H65" fill="#6fcea7"/>
+    <path d="M66 108c36-8 66-48 109-38 17 4 31 15 43 16v25H66" fill="#128363"/>
+    <path d="M65 70c66 0 64 41 150 19v24H65" fill="#005648"/>
+    <path d="M139 49l6 3-2-5m-14-4 4 2-1-4" stroke="#25584c" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/>
+  </g>
+  <!-- Phone -->
+  <rect x="192" y="59" width="43" height="74" rx="9" fill="#103d35" stroke="#b1efd6" stroke-width="2"/>
+  <rect x="197" y="64" width="33" height="64" rx="5" fill="#79dfb6"/>
+  <circle cx="213.5" cy="68" r="1.6" fill="#103d35"/>
+  <path d="m205 83 5 21 4-6 5 8 4-3-5-8h7Z" fill="#103d35" stroke="#103d35" stroke-linejoin="round" stroke-width="1.5"/>
+  <path d="M208 123h11" stroke="#103d35" stroke-width="2" stroke-linecap="round"/>
+  <path class="signal" d="M229 49a10 10 0 0 1 7 7m-6-16a19 19 0 0 1 15 15m-14-24a28 28 0 0 1 23 23" stroke="#007257" stroke-width="4" stroke-linecap="round"/>
+  <!-- Desk plant -->
+  <path d="M46 115Q44 88 27 74m19 39q-1-15 12-24" stroke="#13493a" stroke-width="2.5"/>
+  <path d="M43 98Q17 92 22 67q23 7 21 31" fill="#008664"/>
+  <path d="M47 107q-1-23 20-26-1 22-20 26" fill="#07533f"/>
+  <path d="M32 108h28l-4 24H36Z" fill="#ffcf63"/>
+  <path d="M31 108h30v6H31Z" fill="#ffdb81"/>
+  <path d="M15 133h265" stroke="#135445" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

@@ -37,3 +37,6 @@ git-log.sh
 
 Events.txt
 gradle/gradle-daemon-jvm.properties
+
+.kotlin
+.agents

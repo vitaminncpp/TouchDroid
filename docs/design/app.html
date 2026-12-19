@@ -37,7 +37,6 @@
     <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
     <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
-    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
     <symbol id="copy" viewBox="0 0 24 24">
       <rect x="8" y="7" width="12" height="15" rx="2"/><path d="M4 16V4a2 2 0 0 1 2-2h9"/>
     </symbol>
@@ -56,47 +55,45 @@
       <header>
         <h1>Devices</h1>
         <div class="subtitle"><svg><use href="#wifi"/></svg> Home Wi-Fi</div>
-        <button class="round" aria-label="Scan again">
+        <button class="icon-button" aria-label="Scan again">
           <svg viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-.6 6M20 4v6h-6"/></svg>
         </button>
       </header>
       <a class="connected" href="#touchpad">
         <img src="desktop.svg" alt="">
         <div>
-          <span class="subtitle"><svg><use href="#check"/></svg> Connected</span>
+          <span class="subtitle host">Connected</span>
           <strong>Studio PC</strong>
-          192.168.1.24
+          <small>192.168.1.24</small>
         </div>
-        <span class="round filled"><svg><use href="#arrow"/></svg></span>
+        <span class="icon-button filled"><svg><use href="#arrow"/></svg></span>
       </a>
       <h2>Nearby devices</h2>
       <div class="group">
         <button class="row" popovertarget="laptop-info">
-          <span class="round"><svg><use href="#laptop"/></svg></span>
+          <svg><use href="#laptop"/></svg>
           <span>ThinkPad T14<small>192.168.1.36</small></span>
           <svg><use href="#chevron"/></svg>
         </button>
         <button class="row" popovertarget="pc-info">
-          <span class="round"><svg><use href="#monitor"/></svg></span>
+          <svg><use href="#monitor"/></svg>
           <span>Living room PC<small>192.168.1.42</small></span>
           <svg><use href="#chevron"/></svg>
         </button>
       </div>
-      <button class="add" popovertarget="manual"><svg><use href="#plus"/></svg>Add by IP</button>
+      <button class="add" popovertarget="manual"><svg><use href="#plus"/></svg>Add by IP address</button>
     </section>
 
     <section id="touchpad">
       <header>
         <h1>Touchpad</h1>
-        <a class="subtitle" href="#devices">Studio PC <svg class="down"><use href="#chevron"/></svg></a>
-        <a class="round" href="#settings" aria-label="Touchpad settings"><svg><use href="#tune"/></svg></a>
+        <a class="subtitle host" href="#devices">Studio PC <svg class="down"><use href="#chevron"/></svg></a>
+        <a class="icon-button" href="#settings" aria-label="Touchpad settings"><svg><use href="#tune"/></svg></a>
       </header>
       <div class="pad">
         <button class="track" aria-label="Touch surface">
-          <svg viewBox="0 0 108 108" fill="none" stroke="none" aria-hidden="true">
-            <circle cx="54" cy="54" r="51" fill="currentColor" opacity=".07"/>
-            <circle cx="54" cy="54" r="37" fill="currentColor" opacity=".12"/>
-            <path d="M37 32q-1-4 3-2l38 24q4 3-1 4l-16 2 9 17-8 4-9-17-11 12q-3 3-3-2Z" fill="currentColor" stroke="currentColor" stroke-width="2" transform="rotate(-9 54 54)"/>
+          <svg viewBox="0 0 32 32" fill="currentColor" stroke="currentColor" aria-hidden="true">
+            <path d="m6 4 5 21 4-6 5 8 4-3-5-8h7Z"/>
           </svg>
         </button>
         <div class="scroll" aria-label="Scroll wheel">
@@ -114,17 +111,17 @@
     <section id="keyboard">
       <header>
         <h1>Keyboard</h1>
-        <a class="subtitle" href="#devices">Studio PC <svg class="down"><use href="#chevron"/></svg></a>
-        <a class="round" href="#settings" aria-label="Keyboard settings"><svg><use href="#tune"/></svg></a>
+        <a class="subtitle host" href="#devices">Studio PC <svg class="down"><use href="#chevron"/></svg></a>
+        <a class="icon-button" href="#settings" aria-label="Keyboard settings"><svg><use href="#tune"/></svg></a>
       </header>
       <div class="editor">
-        <textarea placeholder="Type here" aria-label="Text to send"></textarea>
-        <button class="round filled" aria-label="Send text">
+        <textarea placeholder="Send text to Studio PC" aria-label="Text to send to Studio PC"></textarea>
+        <button class="icon-button filled" aria-label="Send text">
           <svg viewBox="0 0 24 24"><path d="m3 3 19 9-19 9 3-9Zm3 9h15"/></svg>
         </button>
       </div>
       <div class="shortcuts">
-        <button><svg viewBox="0 0 24 24"><path d="m4 5 15 14m0-14L4 20"/><circle cx="5" cy="6" r="3"/><circle cx="5" cy="18" r="3"/></svg>Cut</button>
+        <button><svg viewBox="0 0 24 24"><path d="M7 8 20 21m0-18L7 16"/><circle cx="5" cy="6" r="3"/><circle cx="5" cy="18" r="3"/></svg>Cut</button>
         <button><svg><use href="#copy"/></svg>Copy</button>
         <button><svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="5" rx="1.5"/><path d="M8 4H5a1 1 0 0 0-1 1v15q0 2 2 2h12q2 0 2-2V5a1 1 0 0 0-1-1h-3"/></svg>Paste</button>
       </div>
@@ -140,7 +137,7 @@
           <button>Q</button><button>W</button><button>E</button><button>R</button><button>T</button><button>Y</button><button>U</button><button>I</button><button>O</button><button>P</button>
         </div>
         <div class="home">
-          <button>A</button><button>S</button><button>D</button><button>F</button><button>G</button><button>H</button><button>J</button><button>K</button><button>L</button>
+          <button>A</button><button>S</button><button>D</button><button class="locator">F</button><button>G</button><button>H</button><button class="locator">J</button><button>K</button><button>L</button>
         </div>
         <div>
           <button class="special" aria-label="Shift"><svg viewBox="0 0 24 24"><path d="M12 3 2 14h6v7h8v-7h6Z"/></svg></button>
@@ -178,7 +175,7 @@
   </nav>
 
   <div popover id="manual">
-    <h2>Add by IP</h2>
+    <h2>Add by IP address</h2>
     <input type="text" inputmode="decimal" placeholder="192.168.1.24" aria-label="IP address">
     <button class="filled" popovertarget="manual">Connect</button>
   </div>

@@ -6,44 +6,48 @@
   <title>TouchDroid</title>
   <style>
     * { box-sizing: border-box }
-    :root { color-scheme: light }
+    :root {
+      color-scheme: light;
+      --paper: light-dark(#fafbfa, #17191a);
+      --line: light-dark(#12171618, #f6faf917);
+    }
     :root:has(input:checked) { color-scheme: dark }
     body {
       margin: 0;
       min-height: 100dvh;
-      padding: 24px 3vw 36px;
-      background: light-dark(#e5eae6, #151b19);
-      color: light-dark(#152e26, #dbeae2);
-      font: 500 23px/1.2 Roboto, "Segoe UI", sans-serif;
-      letter-spacing: -.8px;
+      padding: 24px;
+      background: light-dark(#e8ebea, #0d0f10);
+      color: light-dark(#181b1b, #eff1f0);
+      font: 500 20px/24px Roboto, "Segoe UI", sans-serif;
       display: grid;
       place-content: center;
     }
     header, label { display: flex; align-items: center }
-    header { gap: 10px; margin: 0 4px 24px }
+    header { gap: 8px; margin: 0 4px 24px }
     label {
       position: relative;
       margin-left: auto;
-      border-radius: 30px;
+      border-radius: 12px;
       padding: 4px;
-      background: light-dark(#d3dcd6, #2a3531);
+      background: light-dark(#dadedd, #242728);
       cursor: pointer;
     }
     label input { position: absolute; inset: 0; margin: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer }
     label:has(:focus-visible) { outline: 2px solid currentColor }
-    label svg { width: 46px; height: 32px; padding: 6px; border-radius: 24px }
+    label svg { width: 44px; height: 32px; padding: 7px; border-radius: 8px; color: light-dark(#535958, #b6bcbb) }
     input:not(:checked) + svg, input:checked ~ svg:last-child {
-      background: light-dark(#fcfefa, #b3efda);
-      color: #163c31;
+      background: var(--paper);
+      color: light-dark(#006a56, #73debf);
+      box-shadow: inset 0 0 0 1px var(--line);
     }
-    main { display: flex; gap: clamp(16px, 2.4vw, 40px) }
+    main { display: flex; gap: 24px }
     iframe {
-      width: min(29.7vw, max(320px, 42dvh), 402px);
-      height: clamp(600px, 100dvh - 124px, 860px);
-      background: light-dark(#f8faf7, #101513);
-      border: 1px solid light-dark(#c8d2ca, #38433d);
-      border-radius: 40px;
-      box-shadow: 0 8px 24px #152a2110, 0 2px 3px #152a2108;
+      width: min(calc((100vw - 112px) / 3), max(320px, 44dvh), 400px);
+      height: clamp(600px, 100dvh - 112px, 860px);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 32px;
+      box-shadow: 0 4px 16px light-dark(#0000000a, transparent);
     }
     @media (max-height: 800px) {
       body { padding-block: 12px 16px }
@@ -52,7 +56,7 @@
     }
     @media (max-width: 1023px) {
       iframe:not(:first-child) { display: none }
-      iframe { width: min(94vw, 412px) }
+      iframe { width: min(100vw - 48px, 412px) }
     }
     @media (max-width: 480px) {
       :root { color-scheme: light dark }
@@ -64,7 +68,7 @@
 </head>
 <body>
   <header>
-    <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+    <svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true">
       <rect width="36" height="36" rx="12" fill="#006c53"/>
       <rect x="10.5" y="7" width="15" height="22" rx="7.5" fill="#aeefd4"/>
       <path d="M18 7v9m-7.5 0h15" fill="none" stroke="#006c53" stroke-width="2"/>
@@ -72,11 +76,11 @@
     TouchDroid
     <label title="Dark theme">
       <input type="checkbox" role="switch" aria-label="Dark theme">
-      <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" fill="none" aria-hidden="true">
+      <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" aria-hidden="true">
         <circle cx="12" cy="12" r="4"/>
         <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
       </svg>
-      <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" fill="none" aria-hidden="true">
+      <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none" aria-hidden="true">
         <path d="M20.7 14.3A9 9 0 0 1 9.7 3.3a9 9 0 1 0 11 11Z"/>
       </svg>
     </label>

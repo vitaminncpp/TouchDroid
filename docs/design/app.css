@@ -1,25 +1,19 @@
-/* The containing preview sets color-scheme. Standalone screens follow the OS. */
+/* Material color roles follow the preview's theme or the device preference. */
 :root {
   color-scheme: light dark;
-  --surface: light-dark(#f7f8f8, #17191a);
-  --panel: light-dark(#fff, #212425);
-  --base: light-dark(#ecefee, #1c1f20);
-  --key: light-dark(#fff, #343839);
-  --secondary-key: light-dark(#dce1e0, #282c2d);
-  --ink: light-dark(#171b1b, #eff2f1);
-  --secondary: light-dark(#474f4e, #c0c6c5);
-  --muted: light-dark(#606968, #a2abaa);
-  --line: light-dark(#10171617, #eef4f318);
-  --primary: light-dark(#006a56, #73debf);
-  --on-primary: light-dark(#fff, #00382c);
-  --selected: light-dark(#c7f0e4, #174637);
-  --on-selected: light-dark(#004e3e, #a8f2da);
-  --edge: 20px;
-  --bar: 96px;
-  --key-height: 44px;
-  --ease: cubic-bezier(.22, 1, .36, 1);
-  font: 400 16px/24px Roboto, "Segoe UI", sans-serif;
-  font-variant-numeric: tabular-nums;
+  --surface: light-dark(#f6f9f5, #101714);
+  --container: light-dark(#e8efea, #1d2723);
+  --raised: light-dark(#fff, #28342f);
+  --ink: light-dark(#141e1b, #e2ede6);
+  --muted: light-dark(#43534d, #bbc9c1);
+  --primary: light-dark(#006b52, #7bdab5);
+  --on-primary: light-dark(white, #003827);
+  --mint: light-dark(#b3f1d8, #094e40);
+  --on-mint: light-dark(#004231, #adf5d7);
+  --tonal: light-dark(#d4e8de, #334d43);
+  --gap: clamp(14px, 5vw, 22px);
+  --bar: clamp(80px, 12dvh, 104px);
+  font: 400 16px/1.4 Roboto, "Segoe UI", sans-serif;
   color: var(--ink);
   background: var(--surface);
 }
@@ -33,80 +27,77 @@ body {
   grid-template-rows: auto minmax(0, 1fr) auto;
 }
 a { color: inherit; text-decoration: none }
-button, input, textarea { margin: 0; color: inherit; font: inherit }
-button, .icon-button, .subtitle, .shortcuts, .clicks, .keypad > div {
+button, input, textarea { color: inherit; font: inherit }
+button, .round, .shortcuts, .clicks, .keypad > div, .subtitle {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
 }
 button {
-  cursor: pointer;
-  padding: 0;
-  background: transparent;
   border: 0;
-  border-radius: 8px;
-  font-size: 14px;
+  background: transparent;
+  padding: 0;
   font-weight: 500;
+  cursor: pointer;
 }
-.icon-button {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  color: var(--secondary);
-  background: var(--base);
-}
-.filled { color: var(--on-primary); background: var(--primary) }
+button:active, a:active { opacity: .72 }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px }
 .symbols { display: none }
 svg {
-  width: 18px;
-  height: 18px;
+  width: 24px;
+  height: 24px;
   flex: none;
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-width: 2;
+  stroke-width: 1.9;
 }
 svg:not([fill]) { fill: none; stroke: currentColor }
 .up { rotate: -90deg }
 .down { rotate: 90deg }
+.round {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--container);
+}
+.filled { color: var(--on-primary); background: var(--primary) }
 
-/* App bar and navigation */
+/* Screen navigation */
 .status {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 24px 0;
-  font: 500 14px/20px Roboto, "Segoe UI", sans-serif;
+  padding: 12px 7% 4px;
+  font-size: 14px;
+  font-weight: 600;
 }
-.status svg { width: 56px }
+.status svg { width: 54px; height: 18px }
 main { overflow: auto; scrollbar-width: thin }
 section {
   display: none;
   flex-direction: column;
   height: 100%;
-  padding: 0 var(--edge) 16px;
+  padding: 0 var(--gap) 16px;
 }
 section > * { flex-shrink: 0 }
 section:target, main:not(:has(:target)) #devices { display: flex }
 header {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-content: center;
-  align-items: center;
-  row-gap: 4px;
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
   height: var(--bar);
+  padding: 0 5px;
+  gap: 3px;
 }
-header .icon-button { grid-area: 1 / 2 / 3 / 3 }
-h1 { margin: 0; font-size: 32px; line-height: 36px; font-weight: 500 }
-h2 { margin: 24px 0 8px; font-size: 16px; line-height: 20px; font-weight: 500 }
-.subtitle {
-  justify-self: start;
-  justify-content: start;
-  color: var(--secondary);
-  font-size: 14px;
-  line-height: 20px;
-}
-.host::before {
+h1 { margin: 0; font-size: 32px; font-weight: 500; line-height: 1.2; letter-spacing: -1px }
+h2 { margin: clamp(16px, 3dvh, 28px) 4px 10px; font-size: 16px; font-weight: 600 }
+header .round { position: absolute; right: 2px }
+.subtitle { font-size: 14px; color: var(--muted); font-weight: 500; gap: 6px }
+.subtitle svg { width: 18px; height: 18px }
+a.subtitle::before {
   content: "";
   background: var(--primary);
   width: 8px;
@@ -116,33 +107,32 @@ h2 { margin: 24px 0 8px; font-size: 16px; line-height: 20px; font-weight: 500 }
 nav {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  background: var(--panel);
-  box-shadow: inset 0 1px var(--line);
-  padding: 12px 4px 8px;
-  color: var(--secondary);
+  background: var(--container);
+  padding: 12px 5px 9px;
+  color: var(--muted);
 }
 nav a {
   display: grid;
-  border-radius: 12px;
   gap: 4px;
   justify-items: center;
   font-size: 12px;
-  line-height: 16px;
   font-weight: 500;
 }
-nav span { display: grid; place-items: center; width: 60px; height: 32px; border-radius: 16px }
+nav span { display: grid; place-items: center; width: 62px; height: 32px; border-radius: 24px }
+nav a:hover span { background: var(--tonal) }
 body:not(:has(section:target)) nav a:first-child,
 body:has(#devices:target) nav a[href="#devices"],
 body:has(#touchpad:target) nav a[href="#touchpad"],
 body:has(#keyboard:target) nav a[href="#keyboard"],
 body:has(#settings:target) nav a[href="#settings"] {
-  color: var(--on-selected);
-  span { background: var(--selected) }
+  color: var(--ink);
+  font-weight: 600;
+  span { background: var(--mint); color: var(--on-mint) }
 }
 nav::after {
   content: "";
   grid-column: 1 / -1;
-  margin: 12px auto 0;
+  margin: 16px auto 0;
   width: 108px;
   height: 4px;
   border-radius: 4px;
@@ -150,260 +140,210 @@ nav::after {
 }
 
 /* Devices */
-.connected, .group, .editor, .pad, .keypad {
-  background: var(--panel);
-  border-radius: 16px;
-  box-shadow: inset 0 0 0 1px var(--line);
-}
 .connected {
-  flex: 1 0 176px;
-  min-height: 176px;
+  background: var(--mint);
+  color: var(--on-mint);
+  border-radius: 28px;
   display: grid;
   grid-template-columns: 1fr auto;
-  grid-template-rows: minmax(0, 1fr) auto;
   align-items: center;
-  row-gap: 12px;
-  padding: 16px;
+  padding: 14px 20px 20px;
+  font-size: 14px;
 }
 .connected img {
   grid-column: 1 / -1;
-  margin: auto;
+  margin: 0 auto 8px;
   width: 100%;
-  height: 100%;
-  min-height: 0;
+  height: clamp(86px, 100dvh - 585px, 168px);
 }
-.connected .subtitle { color: var(--primary); font-weight: 500 }
-.connected strong { display: block; font-size: 24px; line-height: 32px; font-weight: 500 }
-small {
-  display: block;
-  font: 400 13px/20px ui-monospace, Consolas, monospace;
-  color: var(--muted);
+.connected .subtitle { justify-content: start; font-size: 13px; font-weight: 600; color: inherit }
+.connected .subtitle svg {
+  width: 16px;
+  height: 16px;
+  background: var(--on-mint);
+  color: var(--mint);
+  stroke-width: 3;
+  border-radius: 50%;
 }
-.group { overflow: hidden }
+.connected strong { display: block; font-size: 24px; font-weight: 500; letter-spacing: -.6px }
+.connected .round { width: 48px; height: 48px }
+.group { display: grid; gap: 2px; border-radius: 22px; overflow: hidden }
 .row, .speed {
   display: flex;
   align-items: center;
   justify-content: flex-start;
+  gap: 12px;
   text-align: left;
   width: 100%;
-  min-height: 68px;
-  padding: 12px 16px;
-  border-radius: 0;
-  font-size: 16px;
+  background: var(--raised);
+  padding: clamp(10px, 1.65dvh, 16px) 14px;
+  border-radius: 5px;
+  font-weight: 500;
 }
-.group > * + * { box-shadow: inset 0 1px var(--line) }
-.row svg { color: var(--secondary) }
-.row > svg:last-child, .row input { margin-left: auto }
-.add { color: var(--primary); min-height: 44px; margin: 8px auto 0; padding: 0 12px }
+.row .round { color: var(--on-mint); background: var(--tonal); width: 40px; height: 40px }
+.row > svg, .row input { margin-left: auto }
+.row > svg { color: var(--muted); width: 20px }
+small { display: block; font-size: 13px; font-weight: 400; color: var(--muted) }
+.add { color: var(--primary); font-size: 14px; min-height: 48px; margin: auto auto 0; font-weight: 600 }
 
 /* Touchpad */
 .pad {
-  flex: 1 0 192px;
-  display: grid;
-  grid-template-columns: 1fr 48px;
-  overflow: hidden;
-  background: var(--base);
+  display: flex;
+  flex: 1 0 200px;
+  gap: 6px;
 }
 .track {
-  position: relative;
-  border-radius: 16px 0 0 16px;
-  background: radial-gradient(circle, var(--line) 1px, transparent 1.25px) center / 16px 16px;
+  flex: 1;
+  background: radial-gradient(circle, light-dark(#abcabe, #375b50) 1px, transparent 1.35px) center / 16px 16px,
+              light-dark(#e0f1e9, #1b312a);
   color: var(--primary);
+  border-radius: 28px 10px 10px 28px;
   cursor: crosshair;
   touch-action: none;
 }
-.track svg { width: 48px; height: 48px; stroke-width: 1.5 }
-.track::before {
-  content: "";
-  position: absolute;
-  width: 72px;
-  height: 72px;
-  border: 2px solid currentColor;
-  border-radius: 50%;
-  opacity: 0;
-}
-.track:active::before { opacity: .4 }
+.track svg { width: 40%; height: auto; max-width: 116px }
+.track:active svg { scale: .92 }
 .scroll {
-  color: var(--secondary);
-  border-left: 1px solid var(--line);
+  background: var(--tonal);
+  color: var(--on-mint);
+  border-radius: 10px 28px 28px 10px;
+  width: 16%;
+  min-width: 44px;
   display: grid;
   justify-items: center;
   grid-template-rows: 1fr auto 1fr;
 }
 .scroll button { width: 100%; padding: 16px 0; align-items: start }
 .scroll button:last-child { align-items: end }
-.clicks { margin-top: 8px }
+.clicks { margin-top: 10px; gap: 6px }
 .clicks button {
   flex: 1;
-  height: 80px;
-  border-radius: 16px;
-  font-size: 16px;
-  background: var(--panel);
-  box-shadow: inset 0 0 0 1px var(--line), inset 0 -2px var(--line);
+  height: clamp(66px, 10dvh, 94px);
+  border-radius: 24px 10px 10px 24px;
+  background: var(--mint);
+  color: var(--on-mint);
+  font-size: 15px;
+  font-weight: 600;
 }
-.clicks button:active { background: var(--selected); color: var(--on-selected) }
+.clicks button:last-child { border-radius: 10px 24px 24px 10px }
+.clicks button:active { background: var(--primary); color: var(--on-primary) }
 
 /* Keyboard */
 .editor {
-  flex: 1 0 96px;
+  flex: 1 0 108px;
   min-height: 0;
   display: flex;
   flex-direction: column;
-  padding: 12px;
+  padding: 16px;
+  border-radius: 26px;
+  background: var(--raised);
 }
 textarea {
   flex: 1;
   width: 100%;
   min-height: 0;
-  padding: 4px;
   resize: none;
   border: none;
+  outline: none;
+  font-size: 19px;
   background: transparent;
   caret-color: var(--primary);
 }
-textarea::placeholder { color: var(--muted); opacity: 1 }
-.editor .icon-button { align-self: end }
-.shortcuts { margin: 8px 0; gap: 0 }
-.shortcuts button { flex: 1; height: 44px; color: var(--secondary) }
-.shortcuts button + button { position: relative }
-.shortcuts button + button::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  height: 16px;
-  border-left: 1px solid var(--line);
+textarea::placeholder { color: var(--muted); opacity: .8 }
+.editor:focus-within { outline: 2px solid var(--primary) }
+.editor .round { align-self: end }
+.shortcuts { margin: 14px 0; gap: 6px }
+.shortcuts button {
+  height: 42px;
+  flex: 1;
+  font-size: 14px;
+  border-radius: 22px;
+  background: var(--tonal);
+  color: var(--on-mint);
 }
+.shortcuts svg, .keypad svg { width: 20px; height: 20px }
 .keypad {
-  margin: 0 calc(8px - var(--edge));
-  padding: 8px;
-  background: var(--base);
+  margin: 0 calc(8px - var(--gap));
+  background: var(--container);
+  border-radius: 24px;
+  padding: 9px 6px;
   display: grid;
-  gap: 4px;
-  border-radius: 14px;
+  gap: 6px;
 }
 .keypad > div { gap: 4px }
 .keypad button {
   flex: 1 1 0;
   min-width: 0;
-  height: var(--key-height);
-  font-size: 16px;
-  font-weight: 400;
-  border-radius: 6px;
-  box-shadow: inset 0 1px light-dark(#fff8, #ffffff12), inset 0 -2px light-dark(#0002, #0004);
+  height: clamp(32px, 5.65dvh, 52px);
+  font-size: clamp(14px, 4.5vw, 18px);
+  border-radius: 9px;
 }
-.keypad button:not(.filled) { background: var(--key) }
+.keypad button:not(.filled) { background: var(--raised) }
 .keypad .modifiers button, .keypad .special:not(.filled) {
-  background: var(--secondary-key);
+  background: var(--tonal);
+  color: var(--on-mint);
   font-size: 14px;
-  font-weight: 500;
 }
-.keypad .modifiers button { height: calc(var(--key-height) - 4px) }
-.keypad .numbers button { font-size: 14px; height: calc(var(--key-height) - 8px) }
+.keypad .modifiers button { border-radius: 24px; height: clamp(32px, 5dvh, 44px) }
+.keypad .numbers button { font-size: 14px; height: clamp(28px, 4.5dvh, 40px) }
 .keypad .home { padding-inline: 5% }
 .keypad .special { flex: 1.6 }
-.keypad .space { flex: 4; font-size: 14px; color: var(--secondary) }
-.keypad .filled { flex: 2 }
-.locator { position: relative }
-.locator::after {
-  content: "";
-  position: absolute;
-  bottom: 4px;
-  width: 8px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--line);
-}
+.keypad .space { flex: 4; font-size: 14px; color: var(--muted) }
+.keypad .filled { flex: 2; border-radius: 24px }
+.keypad button:active { background: var(--primary); color: var(--on-primary) }
 body:has(#numbers:not(:checked)) .numbers,
 body:has(#clipboard:not(:checked)) .shortcuts { display: none }
 body:has(#clipboard:not(:checked)) .editor { margin-bottom: 16px }
 
 /* Settings and connection dialogs */
-#settings header { height: 72px }
-#settings h2 { color: var(--secondary); font-size: 14px }
-#settings .row { min-height: 60px; cursor: pointer }
+#settings header { height: 68px }
+#settings h2 { color: var(--primary); font-size: 14px }
+#settings .row { min-height: 60px; padding-inline: 18px }
 #settings header + h2 { margin-top: 0 }
-.speed { flex-direction: column; align-items: stretch; padding: 16px }
+.speed { flex-direction: column; align-items: stretch; padding: 18px }
 input { accent-color: var(--primary) }
 input[role=switch] {
   appearance: none;
   cursor: pointer;
-  width: 52px;
-  height: 32px;
-  border-radius: 16px;
-  background: var(--base);
+  width: 50px;
+  height: 30px;
+  border-radius: 18px;
+  background: var(--container);
   border: 2px solid var(--muted);
   display: flex;
   align-items: center;
   padding: 2px;
 }
-input[role=switch]::after {
-  content: "";
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: var(--muted);
-  transform: scale(.67);
-}
+input[role=switch]::after { content: ""; width: 16px; height: 16px; margin-left: 3px; border-radius: 50%; background: var(--muted) }
 input[role=switch]:checked { background: var(--primary); border-color: var(--primary) }
-input[role=switch]:checked::after { background: var(--on-primary); transform: translateX(20px) }
+input[role=switch]:checked::after { background: var(--on-primary); width: 22px; height: 22px; margin-left: auto }
 [popover] {
-  width: min(100% - 40px, 340px);
+  width: min(86%, 340px);
   color: var(--ink);
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 20px;
+  background: var(--surface);
+  border: none;
+  border-radius: 28px;
   padding: 24px;
 }
-[popover]::backdrop { background: #10111270 }
-[popover] h2 { margin: 0 0 16px; font-size: 20px; line-height: 24px; font-weight: 500 }
-[popover] input { padding: 12px; width: 100%; background: transparent; border: 1px solid var(--muted); border-radius: 8px }
-[popover] button { margin: 24px 0 0 auto; padding: 0 20px; height: 44px }
+[popover]::backdrop { background: #061e1870 }
+[popover] h2 { margin: 0 0 16px; font-size: 22px; font-weight: 500 }
+[popover] input { padding: 12px; width: 100%; background: transparent; border: 1px solid var(--muted); border-radius: 6px }
+[popover] button { border-radius: 24px; margin: 24px 0 0 auto; padding: 10px 20px }
 
-/* Input feedback */
-:focus-visible, .editor:focus-within { outline: 2px solid var(--primary); outline-offset: -2px }
-textarea:focus-visible { outline: none }
-.filled:focus-visible { outline-color: var(--on-primary); outline-offset: -4px }
-@media (hover: hover) {
-  nav a:hover span, header .icon-button:hover, .shortcuts button:hover, .add:hover,
-  button.row:hover, .scroll button:hover { background: var(--line) }
-  a.subtitle:hover, .shortcuts button:hover { color: var(--primary) }
-  .connected:hover { box-shadow: inset 0 0 0 1px var(--primary) }
-  .filled:hover, .connected:hover .filled, .keypad button:hover, .clicks button:hover { filter: brightness(.94) }
-}
-.keypad button:active, .clicks button:active { transform: translateY(1px); box-shadow: inset 0 0 0 1px var(--line) }
-.keypad button:active { background: var(--primary); color: var(--on-primary) }
-.icon-button:active, .connected:active .icon-button { transform: scale(.97) }
-@media (prefers-reduced-motion: no-preference) {
-  button, .icon-button, .connected, nav span, input[role=switch], input[role=switch]::after {
-    transition: background-color 140ms var(--ease), color 140ms var(--ease), transform 140ms var(--ease), border-color 140ms var(--ease);
-  }
-  .track::before { transition: opacity 140ms var(--ease) }
-}
-
-/* Compact phones */
-@media (max-width: 360px) {
-  :root { --edge: 16px }
-  .keypad button, .clicks button { font-size: 14px }
-  .keypad .special:not(.filled) { font-size: 12px }
-}
-@media (max-height: 760px) {
-  :root { --bar: 88px; --key-height: 40px }
-  .clicks button { height: 72px }
-}
-@media (max-height: 700px) {
-  :root { --bar: 80px; --key-height: 36px }
-  .status { padding-top: 8px }
-  section { padding-bottom: 12px }
+@media (max-height: 680px) {
+  :root { --bar: 74px }
+  .status { padding-block: 9px 2px }
+  nav::after { margin-top: 10px }
   nav { padding-block: 8px }
-  nav::after { margin-top: 8px }
-  h2 { margin-top: 16px }
-  .row { min-height: 60px; padding-block: 8px }
-  .shortcuts { margin: 4px 0 }
-  #settings .row { min-height: 52px }
+  .shortcuts { margin: 8px 0 }
+  .editor { padding: 12px; flex-basis: 94px }
+  .connected { padding-block: 10px 14px }
+  .connected img { margin-bottom: 2px }
+  .keypad { gap: 4px }
+  #settings .row { min-height: 52px; padding-block: 6px }
   .speed { padding-block: 12px }
 }
 @media (max-height: 610px) {
   .status, nav::after { display: none }
   body { grid-template-rows: minmax(0, 1fr) auto }
-  :root { --bar: 72px }
 }

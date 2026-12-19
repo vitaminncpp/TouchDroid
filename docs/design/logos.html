@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TouchDroid · Cursor studies</title>
+  <link rel="icon" href="logo.svg?v=3" type="image/svg+xml" sizes="any">
+  <style>
+    * { box-sizing: border-box }
+    :root {
+      color-scheme: light;
+      --muted: light-dark(#606878, #a2acbe);
+      --rule: light-dark(#dce0e7, #343842);
+      --size: clamp(96px, min(16vw, 24dvh), 204px);
+    }
+    :root:has(#dark:checked) { color-scheme: dark }
+    :root:has(#medium:checked) { --size: 48px }
+    :root:has(#small:checked) { --size: 24px }
+    body {
+      margin: auto;
+      max-width: 1160px;
+      padding: 4vh 4vw;
+      background: light-dark(#fafbfc, #16171c);
+      color: light-dark(#181b22, #f0f2f7);
+      font: 500 16px/1.4 "Segoe UI", sans-serif;
+    }
+    header, nav, fieldset, label, figcaption { display: flex; align-items: center }
+    header { justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 3vh }
+    h1 { margin: 0; font-size: 24px; letter-spacing: -.8px; font-weight: 600 }
+    h1 a, figcaption span { color: var(--muted) }
+    h1 a { font-weight: 400; margin-right: .4em }
+    a { color: inherit; text-decoration: none }
+    a:hover { text-decoration: underline; text-underline-offset: 4px }
+    nav { gap: 16px; font-size: 14px }
+    fieldset { border: 1px solid var(--rule); padding: 3px; margin: 0; border-radius: 12px }
+    label { gap: 6px; cursor: pointer }
+    fieldset label { position: relative; padding: 6px 12px; border-radius: 9px }
+    fieldset input { position: absolute; inset: 0; margin: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer }
+    label:has(:focus-visible) { outline: 2px solid #5189ff }
+    label:has(:checked[type=radio]) { background: light-dark(#21252f, #e6e9ef); color: light-dark(white, #14161e) }
+    main {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--rule);
+      border-block: 1px solid var(--rule);
+    }
+    main a { display: grid; place-items: center; background: light-dark(white, #191b21) }
+    figure { margin: 0; padding: clamp(20px, 4vh, 48px) 0 3vh }
+    .sample { display: grid; place-items: center; height: clamp(96px, min(16vw, 24dvh), 204px) }
+    img { width: var(--size); height: var(--size) }
+    figcaption { justify-content: center; gap: 10px; margin-top: 2.5vh; font-weight: 600 }
+    figcaption span { font: 14px Consolas, monospace }
+    @media (max-width: 640px) {
+      body { padding: 20px 3vw }
+      main { grid-template-columns: repeat(2, 1fr) }
+      h1 { font-size: 21px }
+      figure { padding: 20px 0 }
+      figcaption { margin-top: 12px }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1><a href="index.html">TouchDroid</a> Cursor studies</h1>
+    <nav aria-label="Preview controls">
+      <fieldset aria-label="Icon size">
+        <label><input type="radio" name="size" checked>Large</label>
+        <label><input type="radio" name="size" id="medium">48 px</label>
+        <label><input type="radio" name="size" id="small">24 px</label>
+      </fieldset>
+      <label><input type="checkbox" id="dark">Dark</label>
+    </nav>
+  </header>
+  <main>
+    <a href="logos/keys.svg">
+      <figure>
+        <div class="sample"><img src="logos/keys.svg" alt=""></div>
+        <figcaption><span>A</span>Keys</figcaption>
+      </figure>
+    </a>
+    <a href="logos/fold.svg">
+      <figure>
+        <div class="sample"><img src="logos/fold.svg" alt=""></div>
+        <figcaption><span>B</span>Fold</figcaption>
+      </figure>
+    </a>
+    <a href="logo.svg">
+      <figure>
+        <div class="sample"><img src="logo.svg" alt=""></div>
+        <figcaption><span>C</span>Pointer</figcaption>
+      </figure>
+    </a>
+    <a href="logos/click.svg">
+      <figure>
+        <div class="sample"><img src="logos/click.svg" alt=""></div>
+        <figcaption><span>D</span>Click</figcaption>
+      </figure>
+    </a>
+    <a href="logos/glide.svg">
+      <figure>
+        <div class="sample"><img src="logos/glide.svg" alt=""></div>
+        <figcaption><span>E</span>Glide</figcaption>
+      </figure>
+    </a>
+    <a href="logos/pixel.svg">
+      <figure>
+        <div class="sample"><img src="logos/pixel.svg" alt=""></div>
+        <figcaption><span>F</span>Pixel</figcaption>
+      </figure>
+    </a>
+  </main>
+</body>
+</html>

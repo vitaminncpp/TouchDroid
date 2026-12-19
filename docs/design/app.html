@@ -4,7 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TouchDroid · Remote</title>
+  <link rel="icon" href="logo.svg?v=3" type="image/svg+xml" sizes="any">
   <link rel="stylesheet" href="app.css">
+  <script>
+    window.addEventListener('message', ({ source, data }) => {
+      if (source === parent && ['light', 'dark', 'light dark'].includes(data?.scheme)) {
+        document.documentElement.style.colorScheme = data.scheme
+      }
+    })
+  </script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -96,7 +104,8 @@
           <svg viewBox="0 0 108 108" fill="none" stroke="none" aria-hidden="true">
             <circle cx="54" cy="54" r="51" fill="currentColor" opacity=".07"/>
             <circle cx="54" cy="54" r="37" fill="currentColor" opacity=".12"/>
-            <path d="M37 32q-1-4 3-2l38 24q4 3-1 4l-16 2 9 17-8 4-9-17-11 12q-3 3-3-2Z" fill="currentColor" stroke="currentColor" stroke-width="2" transform="rotate(-9 54 54)"/>
+            <!-- Center the pointer silhouette inside the rings, accounting for the logo's padding. -->
+            <image href="logo.svg#pointer" x="18.1" y="15.85" width="78" height="78"/>
           </svg>
         </button>
         <div class="scroll" aria-label="Scroll wheel">

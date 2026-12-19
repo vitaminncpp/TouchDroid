@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>TouchDroid · Pointer</title>
+  <style>
+    #pointer:target .tile { display: none }
+    @media (prefers-color-scheme: dark) {
+      stop:first-child { stop-color: #006b52 }
+      stop:last-child { stop-color: #094e40 }
+    }
+  </style>
+  <linearGradient id="mint" gradientUnits="userSpaceOnUse" x2="45" y2="128">
+    <stop stop-color="#b3f1d8"/>
+    <stop offset="1" stop-color="#7bdab5"/>
+  </linearGradient>
+  <g id="pointer">
+    <rect class="tile" width="128" height="128" rx="34" fill="url(#mint)"/>
+    <g transform="translate(16 11) scale(.56)" stroke="#fff">
+      <path fill="#000" stroke-width="7" stroke-linejoin="round"
+            d="M25 33C23.6 19.3 38.6 10.2 49.4 18L155.5 92.4
+               C167.6 100.9 162.4 119 147.6 119.9L94 122.8
+               65.7 167.5C57.7 180 39.4 175.4 38 160.7Z"/>
+    </g>
+  </g>
+</svg>

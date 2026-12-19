@@ -1,68 +1,35 @@
 package com.akshayaap.touchdroid.network
 
-import com.akshayaap.touchdroid.util.TaskCompleteCallback
+import com.akshayaap.touchdroid.util.Server
+import java.io.Closeable
 import java.io.IOException
 import java.net.DatagramPacket
 import java.net.DatagramSocket
-import java.net.SocketException
+import java.net.InetAddress
 import kotlin.concurrent.thread
 
-class UDPReceiver(port: Int) {
+class UDPReceiver(port: Int) : Closeable {
+    private val socket = DatagramSocket(port)
 
-    private val socket: DatagramSocket = DatagramSocket(port)
-    var packet: DatagramPacket = DatagramPacket(ByteArray(4), 4)
-        private set
-
-    @Volatile
-    private var onErr = false
-
-    @Volatile
-    private var ex: IOException? = null
-
-    private var onReceived: TaskCompleteCallback = TaskCompleteCallback { }
-    var worker: Thread? = null
-    var isRunning = true
-
-    init {
-        packet.port = port
-    }
-
-    @Throws(IOException::class)
-    fun receive(buff: ByteArray) {
-        packet.length = buff.size
-        packet.data = buff
-
-        worker = thread {
+    fun listen(onServer: (Server) -> Unit, onError: (IOException) -> Unit) {
+        thread(name = "Device discovery") {
+            val seen = mutableSetOf<InetAddress>()
+            val packet = DatagramPacket(ByteArray(4), 4)
             try {
-                socket.receive(packet)
-                onReceived.complete()
-            } catch (e: IOException) {
-                onErr = true
-                this.ex = e
+                while (!socket.isClosed) {
+                    packet.length = 4
+                    socket.receive(packet)
+                    val address = packet.address
+                    if (seen.add(address)) {
+                        onServer(Server(address, address.hostName))
+                    }
+                }
+            } catch (error: IOException) {
+                if (!socket.isClosed) onError(error)
             }
         }
-        if (onErr) {
-            onErr = false
-            ex?.let { throw it }
-        }
     }
 
-    @Throws(IOException::class)
-    fun receive(buff: ByteArray, onReceived: TaskCompleteCallback) {
-        val temp = this.onReceived
-        this.onReceived = onReceived
-        receive(buff)
-        this.onReceived = temp
-    }
-
-    fun setOnReceivedCallback(onReceived: TaskCompleteCallback) {
-        this.onReceived = onReceived
-    }
-
-    fun close() {
-        worker?.interrupt()
-        if (!socket.isClosed) {
-            socket.close()
-        }
-    }
+    // Closing the socket also unblocks receive().
+    override fun close() = socket.close()
 }

@@ -2,6 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
@@ -12,7 +13,7 @@
         android:label="@string/app_name"
         android:roundIcon="@drawable/ic_touchdroid"
         android:supportsRtl="true"
-        android:theme="@style/Theme.MouseRemote">
+        android:theme="@style/Theme.TouchDroid">
         <activity
             android:name=".ui.activities.MasterActivity"
             android:exported="true">

@@ -1,24 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
-
     <item
-        android:id="@+id/nav_network"
-        android:icon="@drawable/round_wifi_24"
-        android:title="@string/menu_network" />
+        android:id="@+id/nav_devices"
+        android:icon="@drawable/ic_monitor"
+        android:title="@string/menu_devices" />
     <item
         android:id="@+id/nav_touchpad"
-        android:icon="@drawable/ic_baseline_mouse_24"
+        android:icon="@drawable/ic_mouse"
         android:title="@string/menu_touchpad" />
     <item
         android:id="@+id/nav_keyboard"
-        android:icon="@drawable/ic_keyboard"
+        android:icon="@drawable/ic_keys"
         android:title="@string/menu_keyboard" />
     <item
         android:id="@+id/nav_settings"
-        android:icon="@drawable/ic_port_keyboard"
+        android:icon="@drawable/ic_gear"
         android:title="@string/menu_settings" />
-    <item
-        android:id="@+id/nav_debug"
-        android:icon="@drawable/adb"
-        android:title="@string/menu_debug" />
 </menu>

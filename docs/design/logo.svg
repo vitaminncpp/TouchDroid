@@ -8,7 +8,7 @@
     }
   </style>
   <linearGradient id="mint" gradientUnits="userSpaceOnUse" x2="45" y2="128">
-    <stop stop-color="#b3f1d8"/>
+    <stop stop-color="#b3f1d8" offset="0"/>
     <stop offset="1" stop-color="#7bdab5"/>
   </linearGradient>
   <g id="pointer">

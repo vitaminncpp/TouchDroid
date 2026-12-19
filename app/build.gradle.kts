@@ -5,6 +5,10 @@ plugins {
 android {
     compileSdk = 37
 
+    buildFeatures {
+        viewBinding = true
+    }
+
     defaultConfig {
         applicationId = "com.akshayaap.touchdroid"
         minSdk = 23
@@ -57,7 +61,7 @@ dependencies {
     implementation("com.google.android.material:material:1.14.0")
     implementation("androidx.constraintlayout:constraintlayout:2.2.2")
     implementation("androidx.activity:activity-ktx:1.13.1")
-    implementation("androidx.core:core-ktx:1.20.0")
+    implementation("androidx.core:core-ktx:1.19.0")
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.testng:testng:7.12.0")
     androidTestImplementation("androidx.test.ext:junit:1.3.0")

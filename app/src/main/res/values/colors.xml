@@ -1,8 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="primary">#FF03DAC5</color>
-    <color name="primary_dark">#FF018786</color>
+    <color name="surface">#f6f9f5</color>
+    <color name="surface_container">#e8efea</color>
+    <color name="surface_raised">#ffffff</color>
+    <color name="on_surface">#141e1b</color>
+    <color name="on_surface_variant">#43534d</color>
+    <color name="primary">#006b52</color>
+    <color name="on_primary">#ffffff</color>
+    <color name="primary_container">#b3f1d8</color>
+    <color name="on_primary_container">#004231</color>
+    <color name="secondary_container">#d4e8de</color>
+    <color name="desktop_signal">#007257</color>
 
+    <color name="primary_dark">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="grey">#aaaaaa</color>

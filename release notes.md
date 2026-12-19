@@ -1,18 +1,18 @@
 ## Version 1.0.0
 
 **New Features:**
-- [x] An Android Client For MouseRemoteServer.
+- [x] An Android Client For TouchServer.
 - [x] Used as Touch-pad to control computer.
-- [x] Requires MouseRemoteServer-1.0.0.
+- [x] Requires TouchServer-1.0.0.
       
 -----------------------------------------------
 
 ## Version 1.0.1
 
 **New Features:**
-- [x] An Android Client For MouseRemoteServer.
+- [x] An Android Client For TouchServer.
 - [x] Used as Touch-pad to control computer.
-- [x] Requires MouseRemoteServer-1.0.0.
+- [x] Requires TouchServer-1.0.0.
 
 **Enhancements:**
 - [x] Changed icon.
@@ -25,9 +25,9 @@
 -------------
 
 **New Features:**
-- [x] An Android Client For MouseRemoteServer.
+- [x] An Android Client For TouchServer.
 - [x] Used as Touch-pad to control computer.
-- [x] Requires MouseRemoteServer-1.0.0.
+- [x] Requires TouchServer-1.0.0.
 
 **Enhancements:**
 - Improvement 1: Description of improvement 1.

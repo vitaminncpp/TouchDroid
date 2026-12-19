@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="surface">#101714</color>
+    <color name="surface_container">#1d2723</color>
+    <color name="surface_raised">#28342f</color>
+    <color name="on_surface">#e2ede6</color>
+    <color name="on_surface_variant">#bbc9c1</color>
+    <color name="primary">#7bdab5</color>
+    <color name="on_primary">#003827</color>
+    <color name="primary_container">#094e40</color>
+    <color name="on_primary_container">#adf5d7</color>
+    <color name="secondary_container">#334d43</color>
+    <color name="desktop_signal">#81dab9</color>
+</resources>
